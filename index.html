@@ -638,9 +638,11 @@ const show1=id=>{const e=[...document.querySelectorAll('.ent')].find(e=>e.datase
 async function ink(e){e.preventDefault();if(inking)return;$('ptold').textContent='';const n=$('pn').value.trim(),s=$('ps').value,p=parseFloat($('pp').value.replace(/[^\d.]/g,''))||'';if(n.length<3)return tell(NOTE.name);guess();
   if(!choice)return tell('Tap the right bottle first, or “None of these”.');const d=choice!='none'&&index().D.get(choice);if(!s&&!d)return tell('Which store did you find it at?');
   const had=entries().find(x=>x.mine&&(d?x.id==d.id:x.raw.includes(typed(n))));if(had){pen(false);pages();$('ptold').textContent='Your seal is already on that one.';return show1(had.id)}
-  inking=true;marks();tell('');const sh=d&&shelf(d),b={op:'press',i:d?d.id:'',n:d?clean(d.g.name):n,s:s||sh[1].store,p:p||(d?sh[1].price:''),m:me.m};
+  // a known wine goes on the page at once and is saved behind it; a mystery bottle waits for the sheet's answer
+  if(d){for(const i of['pn','pp'])$(i).value='';choice=null;pen(false);$('ptold').textContent='Your seal is on it.';const done=stampOn(d.id,{s:s||shelf(d)[1].store,p:p||shelf(d)[1].price});show1(d.id);return done}
+  inking=true;marks();tell('');const b={op:'press',i:'',n,s,p,m:me.m};
   try{const j=await send(b);if(!j.wines){inking=false;marks();return tell(NOTE[j.error]||MISS)}
-    const raw=d?d.id:typed(n);if(!j.held){if(!me.v.includes(raw))me.v.push(raw);MEMO=null;keepMe()}inking=false;for(const i of['pn','pp'])$(i).value='';choice=null;pen(false);
+    const raw=typed(n);if(!j.held){if(!me.v.includes(raw))me.v.push(raw);MEMO=null;keepMe()}inking=false;for(const i of['pn','pp'])$(i).value='';choice=null;pen(false);
     const at=!j.held&&entries().find(x=>x.raw.includes(raw));if(at)fresh1=at.id;const id=fresh1;if(tab=='ledger')pages();$('ptold').textContent=j.held?'Thanks. That one needs a quick look before it shows.':'Your seal is on it.';if(id)show1(id)}
   catch{inking=false;marks();tell(MISS)}}
 // the id the sheet gives a wine nobody could match: same rule as plain() in the script
@@ -648,8 +650,8 @@ const typed=n=>'u:'+n.replace(/[^0-9A-Za-z\u00C0-\u024F '’.,&()\/%#!:-]/g,' ')
 // names go to the sheet without anything its link check could mistake for a phone number
 const clean=n=>n.replace(/\d{7,}/g,'').replace(/@/g,'at').slice(0,88);
 // press or lift from the page or a bottle: shown at once, put back if the sheet says no
-async function stampOn(id){if(busy.has(id))return;const X=index(),e=entries().find(x=>x.id==id),d=X.D.get(X.ids.get(id)||''),on=!e?.mine,back=leaf&&JSON.stringify(leaf),v0=[...me.v];if(!e&&!d)return;busy.add(id);tell('');if(!leaf)leaf={wines:[]};
-  const raws=on?[]:e.raw.filter(r=>me.v.includes(r)),raw=e?e.raw[0]:d.id,sh=d&&shelf(d),b={op:'press',i:raw,n:d?clean(d.g.name):e.n,s:e?e.s:sh[1].store,p:(e?e.p:sh[1].price)||'',m:me.m};
+async function stampOn(id,by){if(busy.has(id))return;const X=index(),e=entries().find(x=>x.id==id),d=X.D.get(X.ids.get(id)||''),on=!e?.mine,back=leaf&&JSON.stringify(leaf),v0=[...me.v];if(!e&&!d)return;busy.add(id);if(!by)tell('');if(!leaf)leaf={wines:[]};
+  const raws=on?[]:e.raw.filter(r=>me.v.includes(r)),raw=e?e.raw[0]:d.id,sh=d&&shelf(d),b={op:'press',i:raw,n:d?clean(d.g.name):e.n,s:e?e.s:sh[1].store,p:(e?e.p:sh[1].price)||'',m:me.m,...by};
   if(on){const w=leaf.wines.find(w=>w.i==raw);if(w){w.c++;w.m.push(me.m)}else leaf.wines.push({i:raw,n:b.n,s:b.s,p:b.p,c:1,m:[me.m],t:Date.now()});me.v.push(raw);fresh1=id}
   else{for(const r of raws){const w=leaf.wines.find(w=>w.i==r);if(w){w.c--;const i=w.m.indexOf(me.m);if(i>=0)w.m.splice(i,1)}}leaf.wines=leaf.wines.filter(w=>w.c>0);me.v=me.v.filter(r=>!raws.includes(r))}
   MEMO=null;const see=()=>{if(tab=='ledger'&&!$('dlg').open)pages();if($('dlg').open)strip()};see();
