@@ -96,23 +96,33 @@ body{background:var(--bg)}
 .chis h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:25px}.chis h3 svg{width:46px;height:40px;flex:none}
 .chis p{margin:0 0 9px}.chis a{color:#5f0f20;padding:0;display:inline}
 /* The vault door */
-#lock{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;padding:0;overflow:hidden;background:#08080b url(tex/stone.webp) center/420px}
+#lock{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;padding:0;overflow:hidden;overflow:clip;background:#08080b url(tex/stone.webp) center/420px}
 #lock[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
 #lock:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,#08080b66,#050b0bf0 75%)}
 #lock>*{position:relative}#lock .x{position:absolute;background:#1b1713;color:#f1e7d0;z-index:3}
 #lock h2{margin:0 56px 4px;text-align:center;color:#f3dca6;font-size:32px}
 #lock .clue{margin:0 20px 14px;text-align:center;font:italic 400 19px/1.35 var(--disp);max-width:21em;color:#f1e7d0;text-wrap:balance}
-#msg{min-height:3em;margin:14px 20px 0;text-align:center;color:#f1e7d0;max-width:24em}
-.hole{width:min(88vw,56vh,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff6cf,#ffd057 45%,#a86a12);perspective:1100px;box-shadow:0 0 0 10px #2c2416,0 0 0 13px #b48a3e,0 14px 50px #000}
+#msg{min-height:3em;margin:26px 20px 0;text-align:center;color:#f1e7d0;max-width:24em}
+.hole{flex:none;width:min(112vw,60vh,540px);aspect-ratio:1;border-radius:50%;container-type:inline-size;background:radial-gradient(#fff6cf,#ffd057 45%,#a86a12);perspective:1100px;box-shadow:0 0 0 10px #1d1712,0 0 0 13px #8d6a2c,0 14px 50px #000}
 .door{position:relative;width:100%;height:100%;transform-origin:3% 50%;transition:transform 1.3s cubic-bezier(.6,0,.3,1)}
 .door>svg{position:absolute;inset:0;width:100%;height:100%}
-#wheel{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:200px 200px}
-.open .door{transform:rotateY(-104deg)}.open .hole{box-shadow:0 0 0 10px #2c2416,0 0 0 13px #b48a3e,0 0 140px 50px #ffcf6a}
-.no .door{animation:no .4s}@keyframes no{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
-.seal{position:absolute;width:23%;height:23%;transform:translate(-50%,-50%);border-radius:50%;padding:0;border:3px solid #54390f;background:radial-gradient(circle at 35% 28%,#e8c677,#a3742a 60%,#6d4a17);box-shadow:0 3px 7px #000a,inset 0 0 0 3px #f3d79055;color:#2b1c08;transition:background .3s,box-shadow .3s}
-.seal svg{width:74%;height:74%;display:block;margin:auto}
-.seal.on{background:radial-gradient(circle at 40% 30%,#fffbe0,#ffd35c 55%,#d08a1c);box-shadow:0 0 22px 5px #ffcf6acc,inset 0 0 0 3px #fff}
-@media(prefers-reduced-motion:reduce){.door,#wheel,#cv{transition:none!important}.no .door{animation:none}}
+.gear{transition:transform .5s cubic-bezier(.3,1.3,.5,1);transform-box:fill-box;transform-origin:center}
+.open .door{transform:rotateY(-104deg)}.open .hole{box-shadow:0 0 0 10px #1d1712,0 0 0 13px #b48a3e,0 0 140px 50px #ffcf6a}
+.no .door{animation:no .4s}@keyframes no{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+/* Five picture drums: each is a real ten-sided cylinder, every picture on it twice */
+#drums{position:absolute;left:10%;top:31%;width:80%;height:37cqw;display:flex;gap:.8cqw;padding:0 1cqw;box-sizing:border-box;background:#070506;border-radius:2cqw;box-shadow:0 0 0 1.2cqw #9a6f2b,0 0 0 1.5cqw #2a1b08,0 0 0 2.1cqw #6b4a1a,0 2cqw 5cqw 1cqw #000c}
+#drums:after{content:"";position:absolute;left:-1cqw;right:-1cqw;top:50%;height:15.6cqw;transform:translateY(-50%);border:.7cqw solid #e9bd62;border-radius:1.4cqw;box-shadow:0 0 3cqw #ffc55a66,inset 0 0 0 1px #3b270a;pointer-events:none}
+.drum{position:relative;flex:1;height:100%;overflow:hidden;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+.drum:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#050304f2,#05030499 16%,#0000 36%,#fff2 45%,#0000 56%,#05030499 84%,#050304f2),linear-gradient(90deg,#0006,#0000 12% 88%,#0006)}
+.drum:focus-visible{outline:3px solid #fff;outline-offset:-3px;z-index:1}
+.cyl{position:absolute;left:0;right:0;top:50%;height:15.2cqw;margin-top:-7.6cqw;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.3,1.35,.5,1)}
+.cyl.held{transition:none}
+.cyl i{position:absolute;inset:0;backface-visibility:hidden;background:url(tex/plates.webp) 0 50%/500% auto #c9b27f;box-shadow:inset 0 0 0 1px #4a3312}
+.jewel{transition:fill .3s}.jewel.on{fill:#ff4b5f;filter:drop-shadow(0 0 5px #ff4b5f)}
+#pull{position:absolute;left:50%;top:75%;width:46%;min-height:48px;transform:translateX(-50%);border-radius:24px;border:2px solid #3b270a;background:linear-gradient(#f6d88f,#c08f3b 45%,#8a5f1f 55%,#b98737);color:#241603;font-weight:800;font-size:17px;box-shadow:0 5px 0 #4a3110,0 9px 16px #000b,inset 0 0 0 2px #ffe9b066;transition:transform .15s,box-shadow .15s}
+#pull:active,.pulled #pull{transform:translate(-50%,5px);box-shadow:0 0 0 #4a3110,0 3px 8px #000b,inset 0 0 0 2px #ffe9b066}
+@media(max-height:680px){#lock h2{font-size:25px;margin-top:8px}#lock .clue{font-size:17px;margin-bottom:12px}.hole{width:min(112vw,57vh)}#msg{margin-top:20px;min-height:2.6em}#pull{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.door,.gear,.cyl,#cv{transition:none!important}.no .door{animation:none}}
 
 .news{flex:none;min-height:44px;padding:0 13px;border-radius:6px;border:1px solid #8a662f;background:linear-gradient(#2b2119,#15100d);color:#e2b264;font-weight:700;font-size:15px;position:relative}
 .news.dot:after{content:"";position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:6px;background:#c22f45;border:2px solid #0c0c10}
@@ -144,9 +154,9 @@ body{background:var(--bg)}
 <label>Sort by<select id="sort"><option value="value">Best value</option><option value="rating">Rating</option><option value="low">Low price</option><option value="high">High price</option></select></label></div></div><div class="half" id="half" role="group" aria-label="News or about"><button data-t="new">What’s new</button><button data-t="about">About</button></div><p class="say" id="say">Loading the store shelves…</p><div id="body"></div></main>
 <nav id="nav" aria-label="Rooms and pages"><button data-room="hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11a9 9 0 0 1 18 0v10M3 21h18M8 21v-6a4 4 0 0 1 8 0v6"/><path d="M12 2v4"/></svg>Cellar</button><button data-room="banquet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12c0 6-1.5 10-6 10S6 9 6 3zM12 13v6M8 21h8M6.5 7h11"/></svg>Banquet</button><button data-room="vault"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="10" r="2.3"/><path d="M11 12l-1 5h4l-1-5M12 .8v2M12 21.2v2M.8 12h2M21.2 12h2"/></svg>Vault</button><button data-t="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</button><button data-t="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16l-4-3-4 3V5a2 2 0 0 0-4 0v3h4M14 8h2M14 12h2"/></svg>My list</button></nav>
 <dialog id="dlg" aria-labelledby="dh"></dialog>
-<dialog id="lock" aria-labelledby="lh"><button class="x" id="lx" aria-label="Close">×</button><h2 id="lh">The Treasure Vault</h2><p class="clue">Five seals guard the gold. Press them in the order that time turns a vine into wine.</p>
+<dialog id="lock" aria-labelledby="lh"><button class="x" id="lx" aria-label="Close">×</button><h2 id="lh">The Treasure Vault</h2><p class="clue">Roll the five drums so the pictures tell, from left to right, how a vine becomes wine.</p>
 <div class="hole"><div class="door"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="m1" cx=".38" cy=".3"><stop offset="0" stop-color="#6a625a"/><stop offset=".6" stop-color="#2f2a28"/><stop offset="1" stop-color="#120f10"/></radialGradient><radialGradient id="m2" cx=".38" cy=".3"><stop offset="0" stop-color="#f3d58c"/><stop offset=".55" stop-color="#ad7d30"/><stop offset="1" stop-color="#5b3c10"/></radialGradient></defs>
-<circle cx="200" cy="200" r="199" fill="url(#m2)"/><circle cx="200" cy="200" r="186" fill="url(#m1)"/><g id="bolts"></g><circle cx="200" cy="200" r="78" fill="url(#m2)" stroke="#33230a" stroke-width="3"/><g id="wheel"></g></svg><div id="seals"></div></div></div><p id="msg" role="status"></p></dialog>
+<circle cx="200" cy="200" r="199" fill="url(#m2)"/><circle cx="200" cy="200" r="186" fill="url(#m1)"/><g id="bolts"></g><g fill="none" stroke="#c9974a" opacity=".55"><circle cx="200" cy="200" r="164" stroke-width="2"/><circle cx="200" cy="200" r="159" stroke-width=".8"/></g><g id="gears"></g><g id="jewels"></g></svg><div id="drums"></div><button id="pull">Pull the lever</button></div></div><p id="msg" role="status"></p></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script>{
 // The cellar: a drowned stone gallery drawn with three.js. Lamp light is worked out once per corner point
@@ -488,22 +498,35 @@ function chisme(g,a){const L=[],x=g.x;if(!x||!g.sure)return'';const j=l=>l.lengt
   if(x.taste){const[w,s]=x.taste,d=[];if(s){const[i,,sw]=s;if(i>=3.9)d.push('bold');else if(i&&i<=2.4)d.push('light');if(sw&&sw<=2)d.push('dry');else if(sw>=3.6)d.push('sweet')}
     if(w?.length)L.push(`Vivino reviewers most often mention ${j(w.slice(0,3).map(([n,c])=>`${esc(n)} (${Number(c).toLocaleString()})`))}${d.length?`, and rate it ${j(d)}`:''}.`)}
   return L.length?`<div class="chis"><h3>${BEE}The chisme</h3>${L.map(l=>`<p>${l}</p>`).join('')}</div>`:''}
-// ---- the vault door: the same trick every time, so it opens fast once you know it
-const ICON={Sprout:'<path d="M20 37V17M20 22C8 24 5 14 6 8c9 0 14 5 14 14zM20 18C20 8 27 4 35 5c1 9-5 14-15 13z"/>',
- Blossom:'<path d="M20 15c-5-13 5-13 0 0zM20 15c-1-15 13-10 0 0M25 19c13-5 13 5 0 2M23 25c9 11 0 14-3 1M17 25c-9 11-14 3-2-3M15 19C2 14 9 5 18 16"/><circle cx="20" cy="20" r="4.5"/>',
- Grapes:'<path d="M20 11c0-4 2-7 5-8" fill="none"/><circle cx="11" cy="15" r="5"/><circle cx="20" cy="14" r="5"/><circle cx="29" cy="15" r="5"/><circle cx="15.5" cy="23" r="5"/><circle cx="24.5" cy="23" r="5"/><circle cx="20" cy="31" r="5"/>',
- Barrel:'<path d="M10 5h20c5 10 5 20 0 30H10C5 25 5 15 10 5z"/><path d="M7 13h26M7 27h26M16 5c-2 10-2 20 0 30M24 5c2 10 2 20 0 30" fill="none"/>',
- Glass:'<path d="M11 4h18c2 11-1 19-9 19S9 15 11 4zM20 23v12M12 36h16" /><path d="M11 12h18" fill="none"/>'};
-const ORDER=['Sprout','Blossom','Grapes','Barrel','Glass'],PLACE=['Barrel','Sprout','Glass','Blossom','Grapes'];let done=0,miss=0;
-$('seals').innerHTML=PLACE.map((n,i)=>{const r=(i*72-90)*Math.PI/180;return`<button class="seal" data-seal="${n}" aria-label="${n}" style="left:${50+33.5*Math.cos(r)}%;top:${50+33.5*Math.sin(r)}%"><svg viewBox="0 0 40 40" fill="#5a3b0d55" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${ICON[n]}</svg></button>`}).join('');
-$('bolts').innerHTML=[...Array(20)].map((_,i)=>{const r=(i*18+9)*Math.PI/180;return`<circle cx="${200+176*Math.cos(r)}" cy="${200+176*Math.sin(r)}" r="5.5" fill="url(#m2)" stroke="#142120"/>`}).join('');
-$('wheel').innerHTML=[...Array(5)].map((_,i)=>`<g transform="rotate(${i*72} 200 200)"><path d="M196 200 194 138h12l-2 62z" fill="#5b3c10"/><circle cx="200" cy="138" r="10" fill="#15120f" stroke="#f3d58c" stroke-width="3" class="gem"/></g>`).join('')+'<circle cx="200" cy="200" r="24" fill="url(#m2)" stroke="#33230a" stroke-width="3"/>';
-function seals(){for(const b of $('seals').children)b.classList.toggle('on',ORDER.indexOf(b.dataset.seal)<done);document.querySelectorAll('.gem').forEach((c,i)=>c.setAttribute('fill',i<done?'#ff4b5f':'#15120f'));$('wheel').style.transform=`rotate(${done*72}deg)`}
-function lock(){done=miss=0;seals();$('msg').textContent='';$('lock').classList.remove('open','no');$('lock').showModal();push();if(C)C.run(false)}
-function press(n){if(done>4)return;const L=$('lock');
-  if(n==ORDER[done]){done++;seals();$('msg').textContent=done<5?'Click. The wheel turns.':'The vault is open.';
-    if(done==5){unlocked=true;L.classList.add('open');setTimeout(()=>{if(!L.open)return;shut(L);room='vault';tab='cellar';try{history.replaceState(here(),'')}catch{}draw()},matchMedia('(prefers-reduced-motion:reduce)').matches?250:1500)}}
-  else if(ORDER.indexOf(n)>=done){done=0;miss++;seals();L.classList.remove('no');void L.offsetWidth;L.classList.add('no');$('msg').textContent=miss>2?'Hint: sprout, then flower, then fruit. What holds the wine next?':miss>1?'Hint: start with the smallest green thing. What does it grow next?':'The wheel spins back. Try again from the start.'}}
+// ---- the vault door: the same answer every time, so it opens fast once you know it
+const ORDER=['Sprout','Blossom','Grapes','Barrel','Glass'],FACES=['Barrel','Sprout','Glass','Blossom','Grapes'],START=[4,2,1,3,0];let turn=[...START],miss=0,held=null;
+const face=i=>FACES[(turn[i]%5+5)%5],HOW='Swipe a drum up or down, then pull the lever.';
+$('drums').innerHTML=START.map((_,i)=>`<div class="drum" role="spinbutton" tabindex="0" aria-label="Drum ${i+1} of 5" aria-valuemin="1" aria-valuemax="5" data-drum="${i}"><div class="cyl">${[...Array(10)].map((_,j)=>`<i style="background-position-x:${j%5*25}%;transform:rotateX(${j*36}deg) translateZ(23.4cqw)"></i>`).join('')}</div></div>`).join('');
+{const at=(r,a,x=200,y=200)=>`${(x+r*Math.cos(a)).toFixed(1)} ${(y+r*Math.sin(a)).toFixed(1)}`,T=Math.PI*2;
+ $('bolts').innerHTML=[...Array(20)].map((_,i)=>{const[x,y]=at(176,(i+.5)*T/20).split(' ');return`<circle cx="${x}" cy="${y}" r="5.5" fill="url(#m2)" stroke="#142120"/>`}).join('');
+ const gear=(x,y,r,n)=>{let d='';for(let i=0;i<n;i++)for(const[k,q]of[[0,r-7],[.22,r],[.5,r],[.72,r-7]])d+=(d?'L':'M')+at(q,(i+k)*T/n,x,y);
+  return`<g class="gear"><path d="${d}Z" fill="url(#m2)" stroke="#2a1b08" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="#1a1512" stroke="#2a1b08"/>${[0,1,2,3,4].map(i=>`<path d="M${x} ${y}L${at(r*.66,i*T/5,x,y)}" stroke="#a87a30" stroke-width="${r*.13}"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r*.2}" fill="url(#m2)" stroke="#2a1b08"/></g>`};
+ $('gears').innerHTML=gear(200,63,30,18)+gear(151,71,20,12)+gear(249,71,20,12)+gear(92,304,15,10)+gear(308,304,15,10);
+ $('jewels').innerHTML=START.map((_,i)=>{const x=72+i*64;return`<path d="M${x-8} 96h16l5 6-13 13-13-13z" fill="#241a17" stroke="#e2b264" stroke-width="1.8" stroke-linejoin="round" class="jewel"/>`}).join('')}
+const cyls=[...document.querySelectorAll('.cyl')],lamps=[...document.querySelectorAll('.jewel')];
+function roll(i,off=0){cyls[i].style.transform=`rotateX(${-(turn[i]+off)*36}deg)`;const d=cyls[i].parentNode;d.setAttribute('aria-valuenow',FACES.indexOf(face(i))+1);d.setAttribute('aria-valuetext',face(i));
+  const s=turn.reduce((a,b)=>a+b,off)*20;document.querySelectorAll('.gear').forEach((g,k)=>g.style.transform=`rotate(${k%2?-s*1.5:s}deg)`)}
+function spin(i,n){if(unlocked)return;turn[i]+=n;lamps[i].classList.remove('on');roll(i)}
+function lock(){turn=[...START];miss=0;held=null;turn.forEach((_,i)=>roll(i));lamps.forEach(j=>j.classList.remove('on'));$('msg').textContent=HOW;$('lock').classList.remove('open','no','pulled');$('lock').showModal();push();if(C)C.run(false)}
+function pull(){if(unlocked)return;const L=$('lock'),ok=turn.map((_,i)=>face(i)==ORDER[i]),n=ok.filter(Boolean).length;L.classList.add('pulled');setTimeout(()=>L.classList.remove('pulled'),250);
+  if(n==5){unlocked=true;lamps.forEach(j=>j.classList.add('on'));$('msg').textContent='The bolts slide back. The vault is open.';L.classList.add('open');
+    setTimeout(()=>{if(!L.open)return;shut(L);room='vault';tab='cellar';try{history.replaceState(here(),'')}catch{}draw()},matchMedia('(prefers-reduced-motion:reduce)').matches?250:1500);return}
+  miss++;L.classList.remove('no');void L.offsetWidth;L.classList.add('no');if(miss>1)lamps.forEach((j,i)=>j.classList.toggle('on',ok[i]));
+  $('msg').textContent=(n?`${['','One drum is','Two drums are','Three drums are','Four drums are'][n]} right`:'Nothing catches')+(miss<2?'. Which picture comes first in a vine’s life?':miss<3?(n?', and a red jewel marks each one.':'. The first drum wants the smallest green thing.'):'. Hint: sprout, then flower, then fruit. What holds the wine next?')}
+addEventListener('load',()=>setTimeout(()=>{new Image().src='tex/plates.webp'},1500));
+{const D=$('drums'),drop=e=>{if(!held||e.pointerId!=held.id)return;const{i,y,el,moved}=held,h=cyls[i].offsetHeight;held=null;cyls[i].classList.remove('held');
+  if(e.type=='pointercancel')return roll(i);if(moved)return spin(i,Math.round((e.clientY-y)/h));
+  const r=el.getBoundingClientRect(),o=e.clientY-r.top-r.height/2;spin(i,o>h/2?-1:1)};
+ D.addEventListener('pointerdown',e=>{const el=e.target.closest('.drum');if(!el||held||unlocked)return;held={i:+el.dataset.drum,y:e.clientY,id:e.pointerId,el};el.setPointerCapture(e.pointerId)});
+ D.addEventListener('pointermove',e=>{if(!held||e.pointerId!=held.id)return;const d=e.clientY-held.y;if(!held.moved&&Math.abs(d)<7)return;held.moved=true;cyls[held.i].classList.add('held');roll(held.i,d/cyls[held.i].offsetHeight)});
+ D.addEventListener('pointerup',drop);D.addEventListener('pointercancel',drop);
+ D.addEventListener('keydown',e=>{const d=e.target.closest('.drum'),n={ArrowUp:1,ArrowDown:-1}[e.key];if(d&&n){e.preventDefault();spin(+d.dataset.drum,n)}else if(d&&e.key=='Enter')pull()});
+ D.addEventListener('click',e=>{const d=e.target.closest('.drum');if(d&&!e.detail)spin(+d.dataset.drum,1)})}
 function open(k){const g=byKey.get(k);if(!g)return;opened=k;const a=g.at.find(a=>a.k==k),v=val(g,a),on=saved.has(k);
   $('dlg').innerHTML=`<button class="x" id="x" aria-label="Close">×</button>${g.x?.img&&g.sure?`<img class="hero" src="img/${esc(g.x.img)}" alt="Bottle photo">`:''}<h2 id="dh">${esc(g.name)}</h2><div>${esc([g.type,a.size].filter(Boolean).join(', '))}</div>
   ${g.x?`<div class="score"><div><b>${Number(g.x.avg).toFixed(1)}</b>Vivino, ${Number(g.x.cnt).toLocaleString()} ratings</div>${g.x.we?`<div><b>${esc(g.x.we)}</b>Wine Enthusiast${g.x.wey?`, ${esc(g.x.wey)} vintage`:''}</div>`:''}</div>${g.sure?v!=null?`<p>${v>=.02?`Rated ${v.toFixed(2)} stars above what is typical at this price.`:v<=-.02?`Rated ${(-v).toFixed(2)} stars below what is typical at this price.`:'Rated about what is typical at this price.'}</p>`:'':`<p>The rating is for ${esc(g.x.label)}, which may not be the same bottle.</p>`}`:'<p>No Vivino rating found.</p>'}
@@ -524,7 +547,7 @@ async function load0(){const get=async n=>{const r=await fetch('data/'+n+'.json'
   const[m,w,...i]=await Promise.all(['meta','wines','heb','specs','twin'].map(get));meta=m;build(i.flat(),w)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.f){F[b.dataset.f]=b.dataset.v;keep();shown=40;draw()}
-  else if(b.dataset.seal)press(b.dataset.seal);else if(b.id=='lx')$('lock').close();else if(b.dataset.room)enter(b.dataset.room)
+  else if(b.id=='pull')pull();else if(b.id=='lx')$('lock').close();else if(b.dataset.room)enter(b.dataset.room)
   else if('deal'in b.dataset){deal=b.dataset.deal;draw()}else if('jump'in b.dataset)C?C.go(+b.dataset.jump):stop(+b.dataset.jump)
   else if(b.dataset.t){const go=tab!=b.dataset.t;tab=b.dataset.t;shown=40;if(go)push();draw();$('main').scrollTop=0}
   else if(b.dataset.k)open(b.dataset.k);else if(b.dataset.rm)toggle(b.dataset.rm)
